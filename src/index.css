@@ -362,3 +362,106 @@ h1 em, h2 em, blockquote em { color: var(--accent); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   .plate-piece { will-change: auto; }
 }
+
+
+/* Presidential dining direction: formal, restrained, quietly luxurious */
+:root {
+  --paper: #eee9dd;
+  --ink: #17231e;
+  --muted: #77786e;
+  --accent: #b69a62;
+}
+body { background: #eee9dd; }
+.announcement { background: #111a16; color: #d7c7a2; letter-spacing: .22em; font-size: 7px; }
+.nav { height: 96px; background: #eee9dd; border-bottom: 1px solid #d3c9b6; }
+.brand-symbol { color: #a98a4e; }
+.brand-type small { letter-spacing: .32em; color: #777363; }
+.nav-links { gap: 38px; }
+.nav-links a, .nav-book { text-transform: uppercase; letter-spacing: .14em; font-size: 8px; }
+.nav-book { border-color: #a98a4e; color: #17231e; padding: 15px 18px; gap: 24px; }
+.hero { background: #17231e; color: #eee9dd; padding-top: 70px; padding-bottom: 105px; grid-template-columns: 44% 56%; }
+.hero-content { padding-left: 2%; }
+.hero .eyebrow { color: #c8bea9; letter-spacing: .2em; }
+.hero .eyebrow-line { background: #b69a62; }
+.hero h1 { font-size: clamp(58px, 6.1vw, 88px); line-height: 1.02; letter-spacing: -.06em; }
+.hero h1 em { color: #c5a96f; }
+.hero-copy { color: #c3c1b7; max-width: 390px; }
+.hero .button-dark { background: #b69a62; color: #17231e; }
+.hero .button-dark:hover { background: #d0b77f; }
+.hero .text-link { color: #e4ddcf; }
+.hero-note { color: #c3b99f; }
+.hero-note .note-star { color: #b69a62; }
+.hero-image-wrap { border: 1px solid rgba(182,154,98,.6); padding: 8px; background: #17231e; }
+.hero-image, .hero-image-wrap { min-height: 570px; }
+.hero-image-wrap::before { inset: 8px; border: 1px solid rgba(255,255,255,.22); }
+.hero-image-stamp { border-color: #d7c7a2; color: #f2ead9; }
+.image-caption { color: #f2ead9; }
+.scroll-cue { color: #c8bea9; }
+.intro-section { background: #eee9dd; }
+.section-index { color: #8b806b; text-transform: uppercase; letter-spacing: .2em; }
+.section-index span { color: #a98a4e; }
+.intro-heading em, .section-heading em { color: #a98a4e; }
+.intro-copy { color: #68685f; }
+.story-image { border: 1px solid #b69a62; padding: 7px; background: #e4ddcf; }
+.story-image-label { left: 7px; right: 7px; bottom: 7px; padding: 17px 20px; background: linear-gradient(transparent,rgba(10,18,14,.72)); }
+.menu-section { background: #e4dfd3; }
+.menu-section .section-heading em { color: #a98a4e; }
+.menu-filter { border-radius: 0; border-color: #b9ad98; text-transform: uppercase; letter-spacing: .16em; font-size: 8px; }
+.menu-filter:hover, .menu-filter.active { background: #17231e; border-color: #17231e; }
+.dish-image-wrap { border: 1px solid #b69a62; padding: 5px; background: #e4dfd3; }
+.dish-number { top: 18px; left: 18px; color: #17231e; }
+.dish-meta { text-transform: uppercase; letter-spacing: .12em; color: #84775f; font-size: 8px; }
+.dish-card h3 { font-size: 27px; }
+.dish-card p { color: #68685f; line-height: 1.7; }
+.menu-footer { border-color: #bdb39f; }
+.experience-section { background: #17231e; border-top: 1px solid #a98a4e; border-bottom: 1px solid #a98a4e; }
+.experience-image { padding: 12px; }
+.experience-image img { border: 1px solid rgba(182,154,98,.55); }
+.experience-copy .section-index { color: #c5b99f; }
+.experience-copy .section-heading em { color: #c5a96f; }
+.experience-copy > p { color: #c3c1b7; }
+.button-light { background: #b69a62; color: #17231e; }
+.button-light:hover { background: #d0b77f; }
+.experience-aside { color: #b5a783; }
+.quote-section { background: #eee9dd; border-bottom: 1px solid #d4cbb9; }
+.quote-mark, .quote-section blockquote em { color: #a98a4e; }
+.quote-credit { letter-spacing: .22em; }
+.reserve-section { background: #e1dacb; border-top: 1px solid #c6b99f; }
+.reserve-section h2 em { color: #a98a4e; }
+.reservation-form input, .reservation-form select, .reservation-form textarea { background: rgba(255,255,255,.38); border-color: #b9ad98; }
+.reservation-form input:focus, .reservation-form select:focus, .reservation-form textarea:focus { border-color: #a98a4e; }
+.reservation-submit { background: #17231e; color: #eee9dd; }
+.reservation-submit:hover { background: #a98a4e; color: #17231e; }
+.footer { background: #111a16; border-top: 1px solid #a98a4e; }
+.footer-brand .brand-symbol { color: #c5a96f; }
+.footer-top > span, .back-top, .footer-bottom { color: #b9ad98; }
+.footer-bottom { border-color: #4c5148; }
+.footer-bottom a { color: #e8dfcf; }
+.mobile-reserve-float { background: #17231e; border: 1px solid #b69a62; }
+.button, .nav-book { transition: transform .25s, background .25s, color .25s; }
+a:focus-visible, button:focus-visible { outline-color: #a98a4e; }
+
+/* Scroll deconstruction is reserved for laptop/desktop; smaller screens stay static. */
+@media (max-width: 1023px) {
+  .deconstruct-section { min-height: 0; padding: 74px 7%; }
+  .deconstruct-inner { gap: 5%; }
+  .plate-stage { gap: 0; }
+  .plate-piece { box-shadow: none; will-change: auto; }
+  .ingredient-note { opacity: 1; transform: none; }
+  .plate-stage-index { display: none; }
+}
+@media (max-width: 650px) {
+  .nav { height: 74px; }
+  .hero { padding: 52px 5% 78px; display: flex; flex-direction: column; gap: 32px; }
+  .hero-content { padding: 0; }
+  .hero h1 { font-size: clamp(53px, 13vw, 76px); }
+  .hero-image-wrap { margin: 0; padding: 6px; }
+  .hero-image, .hero-image-wrap { min-height: 370px; height: 370px; }
+  .deconstruct-section { padding: 68px 7%; }
+  .deconstruct-inner { display: flex; flex-direction: column; gap: 28px; }
+  .deconstruct-copy h3 { font-size: 44px; }
+  .ingredient-notes { grid-template-columns: 1fr 1fr; }
+  .ingredient-note { font-size: 6px; }
+  .plate-stage { width: min(100%, 400px); }
+  .experience-image { padding: 8px; }
+}
