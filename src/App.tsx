@@ -9,12 +9,15 @@ gsap.registerPlugin(ScrollTrigger);
 const dishes = [
   { number: "01", name: "The Embered Plate", detail: "Charred seasonal vegetables · smoked herb oil", price: "₦18,500", image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85", tag: "A house favourite" },
   { number: "02", name: "Slow Sunday", detail: "Tender short rib · pomme purée · red wine jus", price: "₦26,000", image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85", tag: "Chef's selection" },
-  { number: "03", name: "Golden Hour", detail: "Vanilla bean · warm caramel · toasted almond", price: "₦12,000", image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85", tag: "Something sweet" },
+  { number: "03", name: "Golden Hour", detail: "Vanilla bean · warm caramel · toasted almond", price: "₦12,000", image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85", tag: "Something sweet", category: "Dessert" },
+  { number: "04", name: "Coastal Catch", detail: "Pan-seared market fish · citrus beurre blanc · herbs", price: "₦24,500", image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=85", tag: "From the coast", category: "Mains" },
+  { number: "05", name: "Garden at Dusk", detail: "Heirloom tomatoes · whipped feta · basil oil", price: "₦15,000", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85", tag: "Fresh & bright", category: "Starters" },
+  { number: "06", name: "Midnight Indulgence", detail: "Dark chocolate crémeux · sea salt · olive oil", price: "₦13,500", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85", tag: "A sweet finish", category: "Dessert" },
 ];
 
 function App() {
   const root = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);\n  const [menuCategory, setMenuCategory] = useState("All");
   const [submitted, setSubmitted] = useState(false);
   const [booking, setBooking] = useState({ name: "", email: "", date: "", time: "19:00", guests: "2", notes: "" });
 
@@ -83,7 +86,8 @@ function App() {
 
         <section className="menu-section" id="menu">
           <div className="menu-top"><div className="section-index reveal">02 <span>—</span> FROM OUR KITCHEN</div><div className="menu-heading-row"><h2 className="section-heading reveal">A few things<br /><em>worth tasting.</em></h2><p className="menu-intro reveal">Seasonal ingredients. Familiar comforts. A little curiosity on every plate.</p></div></div>
-          <div className="dish-grid">{dishes.map((dish) => <article className="dish-card" key={dish.number}><div className="dish-image-wrap"><img src={dish.image} alt={dish.name} loading="lazy" /><span className="dish-number">{dish.number}</span></div><div className="dish-meta"><span>{dish.tag}</span><span>{dish.price}</span></div><h3>{dish.name}</h3><p>{dish.detail}</p></article>)}</div>
+          <div className="menu-filters" role="group" aria-label="Filter menu by course">{["All", "Starters", "Mains", "Dessert"].map((category) => <button key={category} type="button" className={menuCategory === category ? "menu-filter active" : "menu-filter"} aria-pressed={menuCategory === category} onClick={() => setMenuCategory(category)}>{category}</button>)}</div>
+          <div className="dish-grid">{dishes.filter((dish) => menuCategory === "All" || dish.category === menuCategory || (menuCategory === "Mains" && dish.number === "01") || (menuCategory === "Starters" && dish.number === "02")).map((dish) => <article className="dish-card" key={dish.number}><div className="dish-image-wrap"><img src={dish.image} alt={dish.name} loading="lazy" /><span className="dish-number">{dish.number}</span><span className="dish-category">{dish.category || (dish.number === "01" ? "Mains" : "Mains")}</span></div><div className="dish-meta"><span>{dish.tag}</span><span>{dish.price}</span></div><h3>{dish.name}</h3><p>{dish.detail}</p></article>)}</div>
           <div className="menu-footer reveal"><span>GOOD THINGS TAKE TIME. OUR MENU CHANGES WITH THE SEASONS.</span><a href="#reserve">Plan your visit <ArrowUpRight size={15} /></a></div>
         </section>
 
