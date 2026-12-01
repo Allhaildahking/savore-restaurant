@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Check } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -34,6 +35,8 @@ function App() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const now = new Date();
+  const minBookingDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
   const updateBooking = (field: keyof typeof booking, value: string) => {
     setBooking((current) => ({ ...current, [field]: value }));
     setSubmitted(false);
@@ -99,7 +102,7 @@ function App() {
               <label>Your name<input required autoComplete="name" value={booking.name} onChange={(e) => updateBooking("name", e.target.value)} placeholder="Name for the table" /></label>
               <label>Email address<input required type="email" autoComplete="email" value={booking.email} onChange={(e) => updateBooking("email", e.target.value)} placeholder="you@example.com" /></label>
               <div className="booking-row">
-                <label>Date<input required type="date" min={new Date().toISOString().split("T")[0]} value={booking.date} onChange={(e) => updateBooking("date", e.target.value)} /></label>
+                <label>Date<input required type="date" min={minBookingDate} value={booking.date} onChange={(e) => updateBooking("date", e.target.value)} /></label>
                 <label>Time<select value={booking.time} onChange={(e) => updateBooking("time", e.target.value)}>{["12:00","13:00","14:00","17:00","18:00","19:00","20:00","21:00"].map((time) => <option key={time} value={time}>{time}</option>)}</select></label>
                 <label>Guests<select value={booking.guests} onChange={(e) => updateBooking("guests", e.target.value)}>{["1","2","3","4","5","6","7","8"].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
               </div>
