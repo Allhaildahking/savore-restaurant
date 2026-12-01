@@ -30,7 +30,7 @@ function App() {
         .from(".hero-kicker, .hero-title, .hero-copy, .hero-actions", { y: 32, opacity: 0, duration: 0.9, stagger: 0.12 }, "-=0.35")
         .from(".hero-image-wrap", { clipPath: "inset(12% 12% 12% 12%)", scale: 1.08, duration: 1.35 }, "-=0.9");
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
-        gsap.from(element, { y: 44, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 84%" } });
+        gsap.from(element, { y: 20, opacity: 0, duration: 0.5, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 90%", once: true } });
       });
       gsap.utils.toArray<HTMLElement>(".dish-card").forEach((element) => {
         gsap.from(element, { y: 22, opacity: 0, duration: 0.45, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
