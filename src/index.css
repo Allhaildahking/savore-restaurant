@@ -185,3 +185,20 @@ h1 em, h2 em, blockquote em { color: var(--accent); font-weight: 500; }
   .booking-row label:first-child { grid-column: 1 / -1; }
   .reservation-submit { width: 100%; justify-content: space-between; }
 }
+
+
+/* Editorial menu interactions */
+.menu-filters { display: flex; gap: 9px; margin: -27px 0 34px; }
+.menu-filter { border: 1px solid #c9c4b9; background: transparent; color: #77766e; padding: 10px 17px; border-radius: 99px; font: 10px "DM Sans", sans-serif; cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.menu-filter:hover, .menu-filter.active { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.dish-image-wrap { isolation: isolate; }
+.dish-image-wrap::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(20,19,16,.3)); pointer-events: none; }
+.dish-category { position: absolute; z-index: 1; bottom: 14px; right: 15px; color: white; font-size: 8px; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 7px #0008; }
+.dish-card { min-width: 0; }
+.dish-card h3 { transition: color .2s; }
+.dish-card:hover h3 { color: var(--accent); }
+.reservation-form input:invalid:not(:placeholder-shown) { border-color: #a65b3f; }
+@media (max-width: 650px) {
+  .menu-filters { margin: -13px 0 27px; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
+  .menu-filter { padding: 9px 14px; white-space: nowrap; }
+}
