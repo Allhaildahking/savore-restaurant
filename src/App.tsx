@@ -17,7 +17,8 @@ const dishes = [
 
 function App() {
   const root = useRef<HTMLDivElement>(null);
-  const [menuOpen, setMenuOpen] = useState(false);\n  const [menuCategory, setMenuCategory] = useState("All");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuCategory, setMenuCategory] = useState("All");
   const [submitted, setSubmitted] = useState(false);
   const [booking, setBooking] = useState({ name: "", email: "", date: "", time: "19:00", guests: "2", notes: "" });
 
