@@ -22,6 +22,7 @@ function App() {
   const [booking, setBooking] = useState({ name: "", email: "", date: "", time: "19:00", guests: "2", notes: "" });
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro.from(".nav", { y: -24, opacity: 0, duration: 0.8 })
@@ -53,7 +54,7 @@ function App() {
     <div ref={root} className="site-shell">
       <div className="announcement"><span>AN EXPERIENCE WORTH SITTING DOWN FOR</span><span className="announcement-right">LAGOS · NIGERIA</span></div>
       <header className="nav">
-        <a className="wordmark" href="#top" aria-label="Savore home">savore<span>.</span></a>
+        <a className="brand-lockup" href="#top" aria-label="Savore dining house home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           <a href="#story" onClick={closeMenu}>Our story</a><a href="#menu" onClick={closeMenu}>The menu</a><a href="#experience" onClick={closeMenu}>The experience</a>
           <a className="mobile-book" href="#reserve" onClick={closeMenu}>Book a table <ArrowUpRight size={15} /></a>
@@ -71,9 +72,9 @@ function App() {
             <div className="hero-actions"><a className="button button-dark" href="#reserve">Find your table <ArrowUpRight size={16} /></a><a className="text-link" href="#story">Discover Savore <ArrowRight size={15} /></a></div>
             <div className="hero-note"><span className="note-star">✳</span><span>MADE FOR THE MOMENTS<br />THAT MATTER.</span></div>
           </div>
-          <div className="hero-image-wrap">
+          <div className="hero-image-wrap"><span className="hero-side-note">A TABLE FOR EVERY STORY · LAGOS</span>
             <img className="hero-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=90" alt="Warmly lit fine dining table set for dinner" fetchPriority="high" />
-            <div className="image-caption"><span>01 / 03</span><span>THE ART OF GATHERING</span></div><div className="hero-image-stamp">S<br />✳<br />V</div>
+            <div className="image-caption"><span>01 / 03</span><span>THE ART OF GATHERING</span></div><div className="hero-image-stamp"><span>THE</span><strong>S</strong><span>TABLE</span></div>
           </div>
           <a className="scroll-cue" href="#story"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
         </section>
@@ -119,7 +120,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="footer"><div className="footer-top"><a className="wordmark footer-wordmark" href="#top">savore<span>.</span></a><span>GOOD TASTE. GOOD COMPANY.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A CREATIVE CONCEPT.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#reserve">RESERVATIONS</a></div></div></footer>
+      <a className="mobile-reserve-float" href="#reserve">Reserve your table <ArrowUpRight size={16} /></a><footer className="footer"><div className="footer-top"><a className="brand-lockup footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a><span>GOOD TASTE. GOOD COMPANY.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A CREATIVE CONCEPT.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#reserve">RESERVATIONS</a></div></div></footer>
     </div>
   );
 }
