@@ -36,7 +36,7 @@ function App() {
         gsap.from(element, { y: 22, opacity: 0, duration: 0.45, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
       });
 
-      if (window.matchMedia("(min-width: 700px)").matches) {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
         const deconstruct = gsap.timeline({
           scrollTrigger: {
             trigger: ".deconstruct-section",
@@ -73,7 +73,7 @@ function App() {
 
   return (
     <div ref={root} className="site-shell">
-      <div className="announcement"><span>AN EXPERIENCE WORTH SITTING DOWN FOR</span><span className="announcement-right">LAGOS · NIGERIA</span></div>
+      <div className="announcement"><span>THE ART OF EXCEPTIONAL HOSPITALITY</span><span className="announcement-right">LAGOS · NIGERIA</span></div>
       <header className="nav">
         <a className="brand-lockup" href="#top" aria-label="Savore dining house home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
@@ -88,30 +88,30 @@ function App() {
         <section className="hero">
           <div className="hero-content">
             <p className="eyebrow hero-kicker"><span className="eyebrow-line" /> GOOD FOOD. GOOD COMPANY. GREAT STORIES.</p>
-            <h1 className="hero-title">A seat at<br />something <em>special.</em></h1>
-            <p className="hero-copy">An honest love of good food, thoughtful details, and the kind of evenings you wish would last a little longer.</p>
-            <div className="hero-actions"><a className="button button-dark" href="#reserve">Find your table <ArrowUpRight size={16} /></a><a className="text-link" href="#story">Discover Savore <ArrowRight size={15} /></a></div>
-            <div className="hero-note"><span className="note-star">✳</span><span>MADE FOR THE MOMENTS<br />THAT MATTER.</span></div>
+            <h1 className="hero-title">An address for<br /><em>distinguished</em> occasions.</h1>
+            <p className="hero-copy">A private world of considered cuisine, impeccable service and gracious evenings. Welcome to a more distinguished way to dine.</p>
+            <div className="hero-actions"><a className="button button-dark" href="#reserve">Request a reservation <ArrowUpRight size={16} /></a><a className="text-link" href="#story">Discover the house <ArrowRight size={15} /></a></div>
+            <div className="hero-note"><span className="note-star">✳</span><span>A HOUSE FOR<br />EXCEPTIONAL OCCASIONS.</span></div>
           </div>
           <div className="hero-image-wrap"><span className="hero-side-note">A TABLE FOR EVERY STORY · LAGOS</span>
             <img className="hero-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=78" alt="Warmly lit fine dining table set for dinner" fetchPriority="high" />
-            <div className="image-caption"><span>01 / 03</span><span>THE ART OF GATHERING</span></div><div className="hero-image-stamp"><span>THE</span><strong>S</strong><span>TABLE</span></div>
+            <div className="image-caption"><span>01 / 03</span><span>THE SAVORÉ DINING EXPERIENCE</span></div><div className="hero-image-stamp"><span>THE</span><strong>S</strong><span>TABLE</span></div>
           </div>
           <a className="scroll-cue" href="#story"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
         </section>
 
         <section className="intro-section" id="story">
           <div className="section-index reveal">01 <span>—</span> THE SAVORE STORY</div>
-          <div className="intro-grid"><h2 className="intro-heading reveal">More than a meal.<br /><em>A feeling.</em></h2><div className="intro-copy reveal"><p>We believe the best things happen around a table. A second helping. An unexpected conversation. One more glass, because nobody's quite ready to leave.</p><p>At Savore, every plate has a little intention behind it. Every detail has a reason. And there's always room for one more.</p><a href="#experience" className="underlined-link">A little more about us <ArrowUpRight size={15} /></a></div></div>
+          <div className="intro-grid"><h2 className="intro-heading reveal">The tradition of<br /><em>fine hospitality.</em></h2><div className="intro-copy reveal"><p>Some occasions deserve more than a restaurant. SAVORÉ brings together considered cuisine, discreet service and an atmosphere shaped for meaningful gatherings.</p><p>From the first welcome to the final course, every detail is deliberate. A setting for private celebrations, important conversations and evenings remembered.</p><a href="#experience" className="underlined-link">A little more about us <ArrowUpRight size={15} /></a></div></div>
           <div className="story-image reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=72" alt="Intimate restaurant interior with warm lighting" loading="lazy" /><div className="story-image-label">COME AS YOU ARE. STAY A LITTLE LONGER.</div></div>
         </section>
 
         <section className="menu-section" id="menu">
-          <div className="menu-top"><div className="section-index reveal">02 <span>—</span> FROM OUR KITCHEN</div><div className="menu-heading-row"><h2 className="section-heading reveal">A few things<br /><em>worth tasting.</em></h2><p className="menu-intro reveal">Seasonal ingredients. Familiar comforts. A little curiosity on every plate.</p></div></div>
+          <div className="menu-top"><div className="section-index reveal">02 <span>—</span> FROM OUR KITCHEN</div><div className="menu-heading-row"><h2 className="section-heading reveal">The signature<br /><em>collection.</em></h2><p className="menu-intro reveal">A considered menu shaped by season, craft and the finest ingredients.</p></div></div>
           <section className="deconstruct-section" aria-label="A closer look at our signature dish">
             <div className="deconstruct-inner">
               <div className="deconstruct-copy">
-                <span className="deconstruct-kicker">THE SAVORÉ SIGNATURE · 01</span>
+                <span className="deconstruct-kicker">THE CHEF’S SIGNATURE · 01</span>
                 <h3>Good food is<br /><em>never one thing.</em></h3>
                 <p className="deconstruct-caption">A closer look at the layers, textures and little details behind our Embered Plate.</p>
                 <div className="ingredient-notes">
@@ -121,12 +121,12 @@ function App() {
                   <span className="ingredient-note"><b>04</b> THE FINISHING TOUCH</span>
                 </div>
               </div>
-              <div className="plate-stage" role="img" aria-label="The Embered Plate, shown in four pieces that separate as you scroll">
+              <div className="plate-stage" role="img" aria-label="The Embered Plate, presented as a study of its ingredients">
                 <div className="plate-piece plate-piece--tl" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
                 <div className="plate-piece plate-piece--tr" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
                 <div className="plate-piece plate-piece--bl" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
                 <div className="plate-piece plate-piece--br" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
-                <span className="plate-stage-index">SCROLL TO DECONSTRUCT</span>
+                <span className="plate-stage-index">A STUDY IN FLAVOUR</span>
               </div>
             </div>
           </section>
@@ -137,15 +137,15 @@ function App() {
 
         <section className="experience-section" id="experience">
           <div className="experience-image"><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1200&q=72" alt="Chef preparing a carefully plated dish" loading="lazy" /></div>
-          <div className="experience-copy"><div className="section-index reveal">03 <span>—</span> THE EXPERIENCE</div><h2 className="section-heading reveal">Come for dinner.<br /><em>Remember the evening.</em></h2><p className="reveal">The first pour, the first bite, the easy conversation that turns into hours. We take the food seriously, but never ourselves.</p><a className="button button-light reveal" href="#reserve">Make an evening of it <ArrowUpRight size={16} /></a><span className="experience-aside">THOUGHTFULLY MADE<br />SINCERELY SERVED.</span></div>
+          <div className="experience-copy"><div className="section-index reveal">03 <span>—</span> THE EXPERIENCE</div><h2 className="section-heading reveal">An evening of<br /><em>quiet distinction.</em></h2><p className="reveal">From intimate dinners to distinguished gatherings, expect thoughtful menus, attentive service and an atmosphere that lets the occasion take centre stage.</p><a className="button button-light reveal" href="#reserve">Make an evening of it <ArrowUpRight size={16} /></a><span className="experience-aside">THOUGHTFULLY MADE<br />SINCERELY SERVED.</span></div>
         </section>
 
-        <section className="quote-section"><span className="quote-mark reveal">“</span><blockquote className="reveal">The table is set.<br />The rest is <em>up to you.</em></blockquote><span className="quote-credit reveal">YOUR EVENING, THE SAVORE WAY</span></section>
+        <section className="quote-section"><span className="quote-mark reveal">“</span><blockquote className="reveal">For every important<br /><em>occasion.</em></blockquote><span className="quote-credit reveal">YOUR EVENING, THE SAVORE WAY</span></section>
 
         <section className="reserve-section" id="reserve">
-          <div className="reserve-left"><div className="section-index reveal">04 <span>—</span> YOUR TABLE IS WAITING</div><h2 className="reveal">Some plans<br />are worth <em>keeping.</em></h2></div>
+          <div className="reserve-left"><div className="section-index reveal">04 <span>—</span> YOUR TABLE IS WAITING</div><h2 className="reveal">Your table<br />awaits <em>you.</em></h2></div>
           <div className="reserve-right reveal">
-            <p>Tell us when you'd like to visit. We'll make room for a good meal and even better company.</p>
+            <p>Share the details of your visit. Our reservations team will be pleased to help arrange your experience.</p>
             <form className="reservation-form" onSubmit={handleBooking}>
               <label>Your name<input required autoComplete="name" value={booking.name} onChange={(e) => updateBooking("name", e.target.value)} placeholder="Name for the table" /></label>
               <label>Email address<input required type="email" autoComplete="email" value={booking.email} onChange={(e) => updateBooking("email", e.target.value)} placeholder="you@example.com" /></label>
@@ -156,14 +156,14 @@ function App() {
               </div>
               <label>Anything we should know? <span className="optional-label">(optional)</span><textarea rows={3} value={booking.notes} onChange={(e) => updateBooking("notes", e.target.value)} placeholder="Occasion, dietary notes, seating requests..." /></label>
               <button className="button button-dark reservation-submit" type="submit">Send reservation request <ArrowUpRight size={16} /></button>
-              {submitted && <div className="booking-confirmation" role="status"><Check size={17} /><span>Thanks, {booking.name}. This demo form is working locally, but isn't connected to a restaurant booking inbox yet.</span></div>}
+              {submitted && <div className="booking-confirmation" role="status"><Check size={17} /><span>Thanks, {booking.name}. This is a demonstration request. No reservation has been sent to a live restaurant.</span></div>}
             </form>
-            <span className="reservation-hours">THURSDAY — SUNDAY · 12 PM — 10 PM</span>
+            <span className="reservation-hours">TUESDAY — SUNDAY · BY RESERVATION</span>
           </div>
         </section>
       </main>
 
-      <a className="mobile-reserve-float" href="#reserve">Reserve your table <ArrowUpRight size={16} /></a><footer className="footer"><div className="footer-top"><a className="brand-lockup footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a><span>GOOD TASTE. GOOD COMPANY.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A CREATIVE CONCEPT.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#reserve">RESERVATIONS</a></div></div></footer>
+      <a className="mobile-reserve-float" href="#reserve">Reserve your table <ArrowUpRight size={16} /></a><footer className="footer"><div className="footer-top"><a className="brand-lockup footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a><span>DISTINCTION IN EVERY DETAIL.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A FICTIONAL DINING HOUSE.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#reserve">RESERVATIONS</a></div></div></footer>
     </div>
   );
 }
