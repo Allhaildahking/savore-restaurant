@@ -164,25 +164,11 @@ h1 em, h2 em, blockquote em { color: var(--accent); font-weight: 500; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
-/* Reservation form */
-.reservation-form { display: grid; gap: 15px; margin-top: 4px; }
-.reservation-form label { display: grid; gap: 7px; color: #5f5d55; font-size: 10px; letter-spacing: .04em; }
-.reservation-form input, .reservation-form select, .reservation-form textarea {
-  width: 100%; min-width: 0; border: 1px solid #c6c0b5; border-radius: 0; background: rgba(255,255,255,.28);
-  color: var(--ink); padding: 12px 13px; font: 11px "DM Sans", sans-serif; outline: none; transition: border-color .2s, background .2s;
-}
-.reservation-form input:focus, .reservation-form select:focus, .reservation-form textarea:focus { border-color: var(--accent); background: rgba(255,255,255,.55); }
-.reservation-form textarea { resize: vertical; }
-.booking-row { display: grid; grid-template-columns: 1.25fr 1fr .75fr; gap: 10px; }
-.optional-label { color: #99958a; font-size: 9px; }
+/* Visit section CTA and keyboard focus */
 .reservation-submit { border: 0; cursor: pointer; justify-self: start; }
-.booking-confirmation { display: flex; align-items: flex-start; gap: 9px; padding: 13px; background: #e9e6dc; color: #4e5948; font-size: 11px; line-height: 1.6; }
-.booking-confirmation svg { flex: 0 0 auto; margin-top: 1px; }
 .reservation-hours { display: block; color: #8b887f; font-size: 8px; letter-spacing: .13em; margin-top: 21px; }
 .menu-toggle:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 650px) {
-  .booking-row { grid-template-columns: 1fr 1fr; }
-  .booking-row label:first-child { grid-column: 1 / -1; }
   .reservation-submit { width: 100%; justify-content: space-between; }
 }
 
@@ -225,7 +211,6 @@ h1 em, h2 em, blockquote em { color: var(--accent); font-weight: 500; }
 .hero-image-stamp span { font: 6px "DM Sans", sans-serif; letter-spacing: .25em; }
 .hero-image-stamp strong { font: 32px/.95 var(--serif); font-weight: 500; }
 .image-caption { z-index: 2; }
-.mobile-reserve-float { display: none; }
 .nav { backdrop-filter: blur(12px); }
 .nav-links a { position: relative; }
 .nav-links a:not(.mobile-book)::after { content: ""; position: absolute; left: 0; bottom: -7px; width: 0; height: 1px; background: var(--accent); transition: width .25s ease; }
@@ -246,7 +231,6 @@ h1 em, h2 em, blockquote em { color: var(--accent); font-weight: 500; }
   .hero-image-stamp { width: 57px; height: 68px; top: 14px; right: 14px; }
   .image-caption { left: 15px; right: 15px; bottom: 15px; font-size: 7px; }
   .scroll-cue { display: none; }
-  .mobile-reserve-float { position: fixed; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 20px; left: 14px; right: 14px; bottom: max(12px, env(safe-area-inset-bottom)); min-height: 51px; padding: 0 18px; background: var(--ink); color: var(--paper); font-size: 11px; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
   .footer { padding-bottom: 82px; }
 }
 
@@ -437,7 +421,6 @@ body { background: #eee9dd; }
 .footer-top > span, .back-top, .footer-bottom { color: #b9ad98; }
 .footer-bottom { border-color: #4c5148; }
 .footer-bottom a { color: #e8dfcf; }
-.mobile-reserve-float { background: #17231e; border: 1px solid #b69a62; }
 .button, .nav-book { transition: transform .25s, background .25s, color .25s; }
 a:focus-visible, button:focus-visible { outline-color: #a98a4e; }
 
@@ -465,3 +448,27 @@ a:focus-visible, button:focus-visible { outline-color: #a98a4e; }
   .plate-stage { width: min(100%, 400px); }
   .experience-image { padding: 8px; }
 }
+
+
+/* Graceful image fallback: preserve composition when a remote photo cannot load. */
+.image-fallback {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 52% 48%, rgba(182,154,98,.24), transparent 42%), linear-gradient(135deg, #26372e, #111a16 68%, #4b3b2a) !important;
+}
+.image-fallback::after {
+  content: attr(data-fallback);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #e8dfcf;
+  font: 500 10px/1.8 "DM Sans", sans-serif;
+  letter-spacing: .24em;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.plate-stage-image-probe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.plate-stage.image-fallback .plate-piece { visibility: hidden; }
+.plate-stage.image-fallback::after { border: 1px solid rgba(182,154,98,.45); }
