@@ -469,3 +469,7 @@ a:focus-visible, button:focus-visible { outline-color: #a98a4e; }
 .plate-stage-image-probe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .plate-stage.image-fallback .plate-piece { visibility: hidden; }
 .plate-stage.image-fallback::after { border: 1px solid rgba(182,154,98,.45); }
+
+/* Keep labels and controls above the image-failure treatment. */
+.hero-image-stamp, .story-image-label, .dish-number, .dish-category { z-index: 2; }
+.image-fallback::after { z-index: 1; }
