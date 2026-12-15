@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, Check } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -19,8 +18,6 @@ function App() {
   const root = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuCategory, setMenuCategory] = useState("All");
-  const [submitted, setSubmitted] = useState(false);
-  const [booking, setBooking] = useState({ name: "", email: "", date: "", time: "19:00", guests: "2", notes: "" });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -36,41 +33,11 @@ function App() {
         gsap.from(element, { y: 22, opacity: 0, duration: 0.45, ease: "power2.out", scrollTrigger: { trigger: element, start: "top 92%", once: true } });
       });
 
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        const deconstruct = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".deconstruct-section",
-            start: "top top",
-            end: "+=115%",
-            scrub: 0.8,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
-        deconstruct
-          .to(".plate-piece--tl", { x: -92, y: -72, rotation: -9, duration: 1 }, 0)
-          .to(".plate-piece--tr", { x: 92, y: -72, rotation: 9, duration: 1 }, 0)
-          .to(".plate-piece--bl", { x: -92, y: 72, rotation: 7, duration: 1 }, 0)
-          .to(".plate-piece--br", { x: 92, y: 72, rotation: -7, duration: 1 }, 0)
-          .to(".ingredient-note", { opacity: 1, y: 0, stagger: 0.12, duration: 0.45 }, 0.25)
-          .to(".deconstruct-caption", { opacity: 0, y: -12, duration: 0.25 }, 0.1);
-      }
     }, root);
     return () => ctx.revert();
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
-  const now = new Date();
-  const minBookingDate = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-  const updateBooking = (field: keyof typeof booking, value: string) => {
-    setBooking((current) => ({ ...current, [field]: value }));
-    setSubmitted(false);
-  };
-  const handleBooking = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <div ref={root} className="site-shell">
       <div className="announcement"><span>THE ART OF EXCEPTIONAL HOSPITALITY</span><span className="announcement-right">LAGOS · NIGERIA</span></div>
@@ -78,9 +45,9 @@ function App() {
         <a className="brand-lockup" href="#top" aria-label="Savore dining house home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
           <a href="#story" onClick={closeMenu}>Our story</a><a href="#menu" onClick={closeMenu}>The menu</a><a href="#experience" onClick={closeMenu}>The experience</a>
-          <a className="mobile-book" href="#reserve" onClick={closeMenu}>Book a table <ArrowUpRight size={15} /></a>
+          <a className="mobile-book" href="#visit" onClick={closeMenu}>Plan your visit <ArrowUpRight size={15} /></a>
         </nav>
-        <a className="nav-book" href="#reserve">Reserve a table <ArrowUpRight size={15} /></a>
+        <a className="nav-book" href="#visit">Plan your visit <ArrowUpRight size={15} /></a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
@@ -90,7 +57,7 @@ function App() {
             <p className="eyebrow hero-kicker"><span className="eyebrow-line" /> GOOD FOOD. GOOD COMPANY. GREAT STORIES.</p>
             <h1 className="hero-title">An address for<br /><em>distinguished</em> occasions.</h1>
             <p className="hero-copy">A private world of considered cuisine, impeccable service and gracious evenings. Welcome to a more distinguished way to dine.</p>
-            <div className="hero-actions"><a className="button button-dark" href="#reserve">Request a reservation <ArrowUpRight size={16} /></a><a className="text-link" href="#story">Discover the house <ArrowRight size={15} /></a></div>
+            <div className="hero-actions"><a className="button button-dark" href="#visit">Explore the experience <ArrowUpRight size={16} /></a><a className="text-link" href="#story">Discover the house <ArrowRight size={15} /></a></div>
             <div className="hero-note"><span className="note-star">✳</span><span>A HOUSE FOR<br />EXCEPTIONAL OCCASIONS.</span></div>
           </div>
           <div className="hero-image-wrap"><span className="hero-side-note">A TABLE FOR EVERY STORY · LAGOS</span>
@@ -132,38 +99,27 @@ function App() {
           </section>
           <div className="menu-filters" role="group" aria-label="Filter menu by course">{["All", "Starters", "Mains", "Dessert"].map((category) => <button key={category} type="button" className={menuCategory === category ? "menu-filter active" : "menu-filter"} aria-pressed={menuCategory === category} onClick={() => setMenuCategory(category)}>{category}</button>)}</div>
           <div className="dish-grid">{dishes.filter((dish) => menuCategory === "All" || dish.category === menuCategory).map((dish) => <article className="dish-card" key={dish.number}><div className="dish-image-wrap"><img src={dish.image} alt={dish.name} loading="lazy" /><span className="dish-number">{dish.number}</span><span className="dish-category">{dish.category}</span></div><div className="dish-meta"><span>{dish.tag}</span><span>{dish.price}</span></div><h3>{dish.name}</h3><p>{dish.detail}</p></article>)}</div>
-          <div className="menu-footer reveal"><span>GOOD THINGS TAKE TIME. OUR MENU CHANGES WITH THE SEASONS.</span><a href="#reserve">Plan your visit <ArrowUpRight size={15} /></a></div>
+          <div className="menu-footer reveal"><span>GOOD THINGS TAKE TIME. OUR MENU CHANGES WITH THE SEASONS.</span><a href="#visit">Plan your visit <ArrowUpRight size={15} /></a></div>
         </section>
 
         <section className="experience-section" id="experience">
           <div className="experience-image"><img src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1200&q=72" alt="Chef preparing a carefully plated dish" loading="lazy" /></div>
-          <div className="experience-copy"><div className="section-index reveal">03 <span>—</span> THE EXPERIENCE</div><h2 className="section-heading reveal">An evening of<br /><em>quiet distinction.</em></h2><p className="reveal">From intimate dinners to distinguished gatherings, expect thoughtful menus, attentive service and an atmosphere that lets the occasion take centre stage.</p><a className="button button-light reveal" href="#reserve">Make an evening of it <ArrowUpRight size={16} /></a><span className="experience-aside">THOUGHTFULLY MADE<br />SINCERELY SERVED.</span></div>
+          <div className="experience-copy"><div className="section-index reveal">03 <span>—</span> THE EXPERIENCE</div><h2 className="section-heading reveal">An evening of<br /><em>quiet distinction.</em></h2><p className="reveal">From intimate dinners to distinguished gatherings, expect thoughtful menus, attentive service and an atmosphere that lets the occasion take centre stage.</p><a className="button button-light reveal" href="#visit">Explore the menu <ArrowUpRight size={16} /></a><span className="experience-aside">THOUGHTFULLY MADE<br />SINCERELY SERVED.</span></div>
         </section>
 
         <section className="quote-section"><span className="quote-mark reveal">“</span><blockquote className="reveal">For every important<br /><em>occasion.</em></blockquote><span className="quote-credit reveal">YOUR EVENING, THE SAVORE WAY</span></section>
 
-        <section className="reserve-section" id="reserve">
-          <div className="reserve-left"><div className="section-index reveal">04 <span>—</span> YOUR TABLE IS WAITING</div><h2 className="reveal">Your table<br />awaits <em>you.</em></h2></div>
+        <section className="reserve-section" id="visit">
+          <div className="reserve-left"><div className="section-index reveal">04 <span>—</span> THE SAVORÉ EXPERIENCE</div><h2 className="reveal">Make room<br />for <em>something special.</em></h2></div>
           <div className="reserve-right reveal">
-            <p>Share the details of your visit. Our reservations team will be pleased to help arrange your experience.</p>
-            <form className="reservation-form" onSubmit={handleBooking}>
-              <label>Your name<input required autoComplete="name" value={booking.name} onChange={(e) => updateBooking("name", e.target.value)} placeholder="Name for the table" /></label>
-              <label>Email address<input required type="email" autoComplete="email" value={booking.email} onChange={(e) => updateBooking("email", e.target.value)} placeholder="you@example.com" /></label>
-              <div className="booking-row">
-                <label>Date<input required type="date" min={minBookingDate} value={booking.date} onChange={(e) => updateBooking("date", e.target.value)} /></label>
-                <label>Time<select value={booking.time} onChange={(e) => updateBooking("time", e.target.value)}>{["12:00","13:00","14:00","17:00","18:00","19:00","20:00","21:00"].map((time) => <option key={time} value={time}>{time}</option>)}</select></label>
-                <label>Guests<select value={booking.guests} onChange={(e) => updateBooking("guests", e.target.value)}>{["1","2","3","4","5","6","7","8"].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
-              </div>
-              <label>Anything we should know? <span className="optional-label">(optional)</span><textarea rows={3} value={booking.notes} onChange={(e) => updateBooking("notes", e.target.value)} placeholder="Occasion, dietary notes, seating requests..." /></label>
-              <button className="button button-dark reservation-submit" type="submit">Send reservation request <ArrowUpRight size={16} /></button>
-              {submitted && <div className="booking-confirmation" role="status"><Check size={17} /><span>Thanks, {booking.name}. This is a demonstration request. No reservation has been sent to a live restaurant.</span></div>}
-            </form>
-            <span className="reservation-hours">TUESDAY — SUNDAY · BY RESERVATION</span>
+            <p>From a quiet dinner to a table full of good company, SAVORÉ is imagined for evenings worth remembering. Explore the menu and discover the house.</p>
+            <a className="button button-dark reservation-submit" href="#menu">Explore the signature menu <ArrowUpRight size={16} /></a>
+            <span className="reservation-hours">A FICTIONAL RESTAURANT CONCEPT · LAGOS, NIGERIA</span>
           </div>
         </section>
       </main>
 
-      <a className="mobile-reserve-float" href="#reserve">Reserve your table <ArrowUpRight size={16} /></a><footer className="footer"><div className="footer-top"><a className="brand-lockup footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a><span>DISTINCTION IN EVERY DETAIL.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A FICTIONAL DINING HOUSE.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#reserve">RESERVATIONS</a></div></div></footer>
+      <footer className="footer"><div className="footer-top"><a className="brand-lockup footer-brand" href="#top"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 4.5c9.7 0 17.5 7.8 17.5 17.5S31.7 39.5 22 39.5 4.5 31.7 4.5 22 12.3 4.5 22 4.5Z" /><path d="M29.5 13.5c-7.8.8-13.4 5.5-15.2 13.8 7.7-.4 13.4-5.3 15.2-13.8Z" /><path d="M14.3 29.1c4.1-5.3 8.6-9.1 14.6-13.5" /></svg></span><span className="brand-type"><span className="wordmark">savore<span>.</span></span><small>DINING HOUSE</small></span></a><span>DISTINCTION IN EVERY DETAIL.</span><a href="#top" className="back-top">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 SAVORE RESTAURANT. A FICTIONAL DINING HOUSE.</span><span>MADE WITH INTENTION.</span><div><a href="#story">OUR STORY</a><a href="#visit">THE EXPERIENCE</a></div></div></footer>
     </div>
   );
 }
