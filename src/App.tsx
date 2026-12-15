@@ -88,7 +88,7 @@ function App() {
                   <span className="ingredient-note"><b>04</b> THE FINISHING TOUCH</span>
                 </div>
               </div>
-              <div className="plate-stage" role="img" aria-label="The Embered Plate, presented as a study of its ingredients">
+              <div className="plate-stage" role="img" aria-label="The Embered Plate, presented as a study of its ingredients"><img className="plate-stage-image-probe" src={dishes[0].image} alt="" aria-hidden="true" onError={(event) => { event.currentTarget.parentElement?.classList.add("image-fallback"); }} />
                 <div className="plate-piece plate-piece--tl" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
                 <div className="plate-piece plate-piece--tr" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
                 <div className="plate-piece plate-piece--bl" style={{ backgroundImage: `url("${dishes[0].image}")` }} />
